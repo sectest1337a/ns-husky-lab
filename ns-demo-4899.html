@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <title>nsx4899 demo by b</title>
+</head>
+<body>
+  <h1>Old heading</h1>
+
+  <p>Status page demo.</p>
+
+  <pre id="o">no script</pre>
+
+  <footer>nsx4899 demo by b</footer>
+
+  <script>
+    const o = ["origin: " + self.origin, "frames: " + parent.frames.length];
+    for (let i = 0; i < parent.frames.length; i++) {
+      try {
+        const w = parent.frames[i];
+        o.push(i + ": " + (w === self ? "self" : "readable, diagram text: " + (w.document.querySelector("svg")?.textContent.match(/nsx4898[a-z ]*/)?.[0] || "none")));
+      } catch (e) { o.push(i + ": " + e.name); }
+    }
+    document.getElementById("o").textContent = o.join("\n");
+  </script>
+</body>
+</html>
